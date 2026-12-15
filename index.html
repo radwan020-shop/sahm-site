@@ -150,61 +150,38 @@
   .foot a{text-decoration:none;font-weight:700;color:var(--brand)}
 
 
-  /* interactive demo */
-  .demo{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .demo-note{
-    display:flex;align-items:flex-start;gap:8px;margin:0;line-height:1.6;
-    background:#fbf1e1;color:#7a4e0d;font-size:12.5px;font-weight:800;
-    padding:11px 16px;border-bottom:1px solid #f0e0c6;
+  /* screenshots */
+  .shots{display:grid;gap:16px}
+  .shot{margin:0}
+  .win{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:var(--shadow);
   }
-  .demo-note svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px}
-  .demo-note span{text-wrap:balance}
-  .tabs{display:flex;gap:6px;padding:12px;border-bottom:1px solid var(--line);overflow-x:auto}
-  .tab{
-    flex:1 0 auto;border:1px solid var(--line);background:#f6f8f6;color:var(--ink-soft);
-    font:inherit;font-size:14px;font-weight:800;padding:10px 14px;border-radius:12px;
-    cursor:pointer;white-space:nowrap;
+  .win-bar{
+    display:flex;align-items:center;gap:8px;padding:9px 12px;
+    background:#edf1ee;border-bottom:1px solid var(--line);
   }
-  .tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
-  .panel{padding:16px}
-  .panel[hidden]{display:none}
-  .pline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed #e8eee9}
-  .pline .pname{font-weight:800;font-size:15px}
-  .pline .pprice{font-size:13px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
-  .qty{display:flex;align-items:center;gap:8px}
-  .qbtn{
-    width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;
-    font-size:19px;font-weight:800;line-height:1;color:var(--brand-dark);cursor:pointer;
+  .win-bar i{width:9px;height:9px;border-radius:50%;background:#c9d3cd;display:block}
+  .win-bar .win-dots{display:flex;gap:6px}
+  .win-title{font-size:12px;font-weight:700;color:var(--ink-soft);margin-inline-start:6px}
+  .win-body{display:block;background:#f4f7f4}
+  .win-body img{display:block;width:100%;height:auto}
+  .shot-link{display:block;text-decoration:none;cursor:zoom-in}
+  .shot-ph{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    aspect-ratio:16/9;color:#8b9c94;font-size:12.5px;font-weight:700;
   }
-  .qbtn:active{background:var(--brand-soft)}
-  .qval{min-width:24px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
-  .demo-total{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:14px;border-radius:12px;background:var(--brand-soft);font-weight:800}
-  .demo-total b{font-variant-numeric:tabular-nums}
-  .btn-save{
-    width:100%;margin-top:12px;background:var(--brand);color:#fff;border:0;border-radius:12px;
-    padding:15px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;
+  .shot-ph svg{width:26px;height:26px}
+  .lightbox{
+    position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:12px;padding:14px;background:rgba(6,20,16,.92);cursor:zoom-out;
   }
-  .saved{display:none;margin:10px 0 0;font-size:14px;font-weight:800;color:var(--brand-dark);background:#e9f4ee;border-radius:10px;padding:10px 12px}
-  .saved.on{display:block}
-  .search{
-    width:100%;font:inherit;font-size:15px;padding:12px 13px;border:1px solid var(--line);
-    border-radius:12px;background:#fbfcfa;margin-bottom:12px;color:var(--ink);
+  .lightbox-open{
+    color:#fff;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;
+    background:rgba(255,255,255,.12);padding:8px 14px;border-radius:999px;
   }
-  .search:focus,.search:focus-visible{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
-  .tab:focus-visible,.qbtn:focus-visible,.btn-save:focus-visible{outline:2px solid var(--brand-dark);outline-offset:2px}
-  .stock{width:100%;border-collapse:collapse;font-size:14.5px}
-  .stock th{text-align:right;font-size:12.5px;font-weight:700;color:var(--ink-soft);padding:0 0 8px;border-bottom:1px solid var(--line)}
-  .stock td{padding:12px 0;border-bottom:1px dashed #e8eee9}
-  .stock td:first-child{font-weight:700}
-  .stock .num{font-variant-numeric:tabular-nums;color:var(--ink-soft)}
-  .stock .low{color:#8a5a12;font-weight:800}
-  .stock .ok{color:var(--brand-dark);font-weight:800}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .stat{background:#fbfcfa;border:1px solid var(--line);border-radius:14px;padding:14px}
-  .stat span{display:block;font-size:12.5px;font-weight:800;color:var(--ink-soft);margin-bottom:6px}
-  .stat strong{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
-  .stat small{font-size:12px;color:var(--ink-soft);margin-inline-start:4px}
-  .demo-foot{font-size:12.5px;color:var(--ink-soft);margin:14px 0 0}
+  .lightbox[hidden]{display:none}
+  .lightbox img{max-width:100%;max-height:92vh;width:auto;height:auto;border-radius:8px;background:#fff}
 
   @media (min-width:860px){
     body{font-size:18px}
@@ -212,6 +189,7 @@
     .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:44px}
     .cta{width:auto}
     .features{grid-template-columns:1fr 1fr;gap:16px}
+    .shots{grid-template-columns:1fr 1fr;gap:18px}
     section{padding:60px 0}
     .band{padding:46px 40px}
   }
@@ -349,80 +327,109 @@
     </section>
 
 
-    <section>
-      <span class="eyebrow">عرض تفاعلي</span>
-      <h2>جرّب شاشات سهم دلوقتي من الموبايل</h2>
-      <p class="section-lead">بيع، ومخزون، وأرقام. اضغط وجرّب بنفسك من غير ما تحمّل حاجة.</p>
 
-      <div class="demo">
-        <p class="demo-note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/>
-          </svg>
-          <span>عرض توضيحي ببيانات وهمية، مش البرنامج الفعلي.</span>
-        </p>
+    <section id="screens">
+      <span class="eyebrow">شوف البرنامج</span>
+      <h2>شاشات سهم زي ما هي على الجهاز</h2>
+      <p class="section-lead">لقطات من البرنامج نفسه. دوس على أي صورة تفتح أكبر.</p>
 
-        <div class="tabs" role="tablist" aria-label="شاشات العرض">
-          <button class="tab" role="tab" id="tab-sell" aria-controls="panel-sell" aria-selected="true" data-tab="sell">بيع جديد</button>
-          <button class="tab" role="tab" id="tab-items" aria-controls="panel-items" aria-selected="false" data-tab="items">الأصناف</button>
-          <button class="tab" role="tab" id="tab-dash" aria-controls="panel-dash" aria-selected="false" data-tab="dash">الداشبورد</button>
-        </div>
-
-        <div class="panel" id="panel-sell" role="tabpanel" aria-labelledby="tab-sell">
-          <div class="pline" data-key="a">
-            <div><div class="pname">صنف أ</div><div class="pprice">60.00 ج.م</div></div>
-            <div class="qty">
-              <button class="qbtn" data-act="dec" aria-label="أنقص كمية صنف أ">&minus;</button>
-              <span class="qval">0</span>
-              <button class="qbtn" data-act="inc" aria-label="زوّد كمية صنف أ">+</button>
+      <div class="shots">
+        <figure class="shot">
+          <div class="win">
+            <div class="win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span class="win-title">سهم</span>
+            </div>
+            <div class="win-body">
+              <div class="shot-ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/>
+                </svg>
+                <span>الصورة هتتحط هنا</span>
+              </div>
             </div>
           </div>
-          <div class="pline" data-key="b">
-            <div><div class="pname">صنف ب</div><div class="pprice">95.00 ج.م</div></div>
-            <div class="qty">
-              <button class="qbtn" data-act="dec" aria-label="أنقص كمية صنف ب">&minus;</button>
-              <span class="qval">0</span>
-              <button class="qbtn" data-act="inc" aria-label="زوّد كمية صنف ب">+</button>
+        </figure>
+        <figure class="shot">
+          <div class="win">
+            <div class="win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span class="win-title">سهم</span>
+            </div>
+            <div class="win-body">
+              <div class="shot-ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/>
+                </svg>
+                <span>الصورة هتتحط هنا</span>
+              </div>
             </div>
           </div>
-          <div class="pline" data-key="c">
-            <div><div class="pname">صنف ج</div><div class="pprice">37.00 ج.م</div></div>
-            <div class="qty">
-              <button class="qbtn" data-act="dec" aria-label="أنقص كمية صنف ج">&minus;</button>
-              <span class="qval">0</span>
-              <button class="qbtn" data-act="inc" aria-label="زوّد كمية صنف ج">+</button>
+        </figure>
+        <figure class="shot">
+          <div class="win">
+            <div class="win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span class="win-title">سهم</span>
+            </div>
+            <div class="win-body">
+              <div class="shot-ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/>
+                </svg>
+                <span>الصورة هتتحط هنا</span>
+              </div>
             </div>
           </div>
-
-          <div class="demo-total"><span>الإجمالي</span><b id="demo-total">0.00 ج.م</b></div>
-          <button class="btn-save" id="demo-save" type="button">حفظ الفاتورة</button>
-          <p class="saved" id="demo-saved" role="status"></p>
-        </div>
-
-        <div class="panel" id="panel-items" role="tabpanel" aria-labelledby="tab-items" hidden>
-          <input class="search" id="demo-search" type="search" placeholder="ابحث باسم الصنف" aria-label="بحث في الأصناف">
-          <table class="stock">
-            <thead>
-              <tr><th>الصنف</th><th>الموجود</th><th>الحالة</th></tr>
-            </thead>
-            <tbody id="demo-stock">
-              <tr><td>صنف أ</td><td class="num">48</td><td class="ok">متوفر</td></tr>
-              <tr><td>صنف ب</td><td class="num">7</td><td class="low">قرب يخلص</td></tr>
-              <tr><td>صنف ج</td><td class="num">0</td><td class="low">خلص</td></tr>
-            </tbody>
-          </table>
-          <p class="demo-foot">كميات وهمية للعرض بس.</p>
-        </div>
-
-        <div class="panel" id="panel-dash" role="tabpanel" aria-labelledby="tab-dash" hidden>
-          <div class="stats">
-            <div class="stat"><span>مبيعات اليوم</span><strong>3,480</strong><small>ج.م</small></div>
-            <div class="stat"><span>عدد الفواتير</span><strong>27</strong><small>فاتورة</small></div>
-            <div class="stat"><span>آجل</span><strong>1,250</strong><small>ج.م</small></div>
-            <div class="stat"><span>أصناف قربت تخلص</span><strong>2</strong><small>صنف</small></div>
+        </figure>
+        <figure class="shot">
+          <div class="win">
+            <div class="win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span class="win-title">سهم</span>
+            </div>
+            <div class="win-body">
+              <div class="shot-ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/>
+                </svg>
+                <span>الصورة هتتحط هنا</span>
+              </div>
+            </div>
           </div>
-          <p class="demo-foot">الأرقام دي وهمية للعرض بس.</p>
-        </div>
+        </figure>
+        <figure class="shot">
+          <div class="win">
+            <div class="win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span class="win-title">سهم</span>
+            </div>
+            <div class="win-body">
+              <div class="shot-ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/>
+                </svg>
+                <span>الصورة هتتحط هنا</span>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <figure class="shot">
+          <div class="win">
+            <div class="win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span class="win-title">سهم</span>
+            </div>
+            <div class="win-body">
+              <div class="shot-ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/>
+                </svg>
+                <span>الصورة هتتحط هنا</span>
+              </div>
+            </div>
+          </div>
+        </figure>
       </div>
     </section>
 
@@ -445,71 +452,43 @@
 
 <script>
 (function(){
-  var prices={a:60,b:95,c:37};
-  var qty={a:0,b:0,c:0};
-  var totalEl=document.getElementById('demo-total');
-  var savedEl=document.getElementById('demo-saved');
-  var saveBtn=document.getElementById('demo-save');
-
-  function money(n){
-    var parts=n.toFixed(2).split('.');
-    parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
-    return parts.join('.');
+  var links=document.querySelectorAll('.shot-link');
+  if(!links.length){return;}
+  var box=document.createElement('div');
+  box.className='lightbox';
+  box.setAttribute('role','dialog');
+  box.setAttribute('aria-modal','true');
+  box.hidden=true;
+  var big=document.createElement('img');
+  box.appendChild(big);
+  var open=document.createElement('a');
+  open.className='lightbox-open';
+  open.target='_blank';
+  open.rel='noopener';
+  open.textContent='افتح الصورة بحجمها الكامل';
+  box.appendChild(open);
+  document.body.appendChild(box);
+  open.addEventListener('click',function(e){e.stopPropagation();});
+  function close(){
+    box.hidden=true;
+    document.body.style.overflow='';
   }
-  function render(){
-    var t=0;
-    ['a','b','c'].forEach(function(k){
-      var row=document.querySelector('.pline[data-key="'+k+'"]');
-      if(row){row.querySelector('.qval').textContent=qty[k];}
-      t+=qty[k]*prices[k];
+  for(var i=0;i<links.length;i++){
+    links[i].addEventListener('click',function(e){
+      e.preventDefault();
+      var inner=this.querySelector('img');
+      var href=this.getAttribute('href');
+      big.src=href;
+      big.alt=inner?inner.alt:'';
+      open.href=href;
+      box.hidden=false;
+      document.body.style.overflow='hidden';
     });
-    totalEl.textContent=money(t)+' ج.م';
-    return t;
   }
-
-  var btns=document.querySelectorAll('.qbtn');
-  for(var i=0;i<btns.length;i++){
-    btns[i].addEventListener('click',function(){
-      var row=this.parentNode.parentNode;
-      var k=row.getAttribute('data-key');
-      var step=this.getAttribute('data-act')==='inc'?1:-1;
-      qty[k]=Math.max(0,qty[k]+step);
-      savedEl.className='saved';
-      render();
-    });
-  }
-
-  saveBtn.addEventListener('click',function(){
-    var t=render();
-    savedEl.textContent = t>0 ? 'الفاتورة اتسجلت في العرض التوضيحي' : 'ضيف صنف الأول وبعدين احفظ.';
-    savedEl.className='saved on';
+  box.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'||e.keyCode===27){close();}
   });
-
-  var tabs=document.querySelectorAll('.tab');
-  function select(name){
-    for(var i=0;i<tabs.length;i++){
-      var on=tabs[i].getAttribute('data-tab')===name;
-      tabs[i].setAttribute('aria-selected',on?'true':'false');
-      document.getElementById('panel-'+tabs[i].getAttribute('data-tab')).hidden=!on;
-    }
-  }
-  for(var j=0;j<tabs.length;j++){
-    tabs[j].addEventListener('click',function(){select(this.getAttribute('data-tab'));});
-  }
-
-  var search=document.getElementById('demo-search');
-  search.addEventListener('input',function(){
-    var q=search.value.trim();
-    var rows=document.querySelectorAll('#demo-stock tr');
-    for(var r=0;r<rows.length;r++){
-      var name=rows[r].cells[0].textContent;
-      rows[r].style.display = name.indexOf(q)>-1 ? '' : 'none';
-    }
-  });
-
-  var h=(location.hash||'').replace('#','');
-  if(h==='sell'||h==='items'||h==='dash'){select(h);}
-  render();
 })();
 </script>
 </body>
