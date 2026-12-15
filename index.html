@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سهم RSM ERP | فواتير ومخزون وحسابات المحل في مكان واحد</title>
+<meta name="description" content="سهم RSM ERP برنامج إدارة لمحلات التجزئة: فاتورة بيع وشراء، مخزون بيتخصم لوحده، آجل كل عميل على حسابه، وتقارير ودفتر قيود.">
+<meta property="og:title" content="سهم RSM ERP">
+<meta property="og:description" content="فواتير، مخزون، آجل العملاء، وتقارير ودفتر قيود — في برنامج واحد.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d5c46">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d5c46'/%3E%3Cpath d='M18 44V26l14-8 14 8v18' stroke='%23fff' stroke-width='4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0f1f1b;
+    --ink-soft:#41544e;
+    --line:#dfe6e2;
+    --paper:#f7f8f5;
+    --card:#ffffff;
+    --brand:#0d5c46;
+    --brand-dark:#093f30;
+    --brand-soft:#e6f1ec;
+    --gold:#c8862a;
+    --radius:18px;
+    --shadow:0 18px 40px -24px rgba(15,31,27,.45);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:system-ui,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.75;
+    font-size:17px;
+  }
+  a{color:inherit}
+  .wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* header */
+  .site-head{padding:18px 0}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{
+    width:44px;height:44px;border-radius:13px;background:var(--brand);
+    display:grid;place-items:center;flex:0 0 auto;
+  }
+  .mark svg{width:26px;height:26px;display:block}
+  .brand-name{font-weight:800;font-size:20px;letter-spacing:.2px;line-height:1.2}
+  .brand-sub{font-size:13px;color:var(--ink-soft);letter-spacing:.14em;font-weight:600}
+
+  /* hero */
+  .hero{padding:26px 0 10px}
+  .hero-grid{display:grid;gap:30px}
+  h1{
+    margin:0 0 14px;
+    font-size:clamp(30px,7.4vw,50px);
+    line-height:1.28;
+    letter-spacing:-.4px;
+    font-weight:800;
+  }
+  h1 .hl{color:var(--brand)}
+  .lead{
+    margin:0 0 24px;font-size:clamp(16px,4.2vw,19px);color:var(--ink-soft);max-width:34em;
+  }
+  .cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;max-width:420px;
+    background:var(--brand);color:#fff;text-decoration:none;
+    font-weight:800;font-size:19px;
+    padding:18px 28px;border-radius:16px;
+    box-shadow:0 14px 26px -16px rgba(13,92,70,.85);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .cta:hover,.cta:focus-visible{background:var(--brand-dark);transform:translateY(-1px)}
+  .cta svg{width:22px;height:22px;flex:0 0 auto}
+  .under-cta{margin:12px 0 0;font-size:14px;color:var(--ink-soft)}
+
+  /* mock app card */
+  .mock{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .mock-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:13px 16px;border-bottom:1px solid var(--line);background:#fbfcfa;
+    font-size:14px;font-weight:700;color:var(--ink-soft);
+  }
+  .dots{display:flex;gap:6px}
+  .dots i{width:9px;height:9px;border-radius:50%;background:#d6ded9;display:block}
+  .mock-body{padding:16px}
+  .mock-title{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+  .mock-title strong{font-size:16px}
+  .mock-title span{font-size:13px;color:var(--ink-soft)}
+  table.items{width:100%;border-collapse:collapse;font-size:14px}
+  table.items th{
+    text-align:right;font-weight:600;color:var(--ink-soft);font-size:12.5px;
+    padding:0 0 8px;border-bottom:1px solid var(--line);
+  }
+  table.items td{padding:10px 0;border-bottom:1px dashed #e8eee9}
+  table.items td:first-child{font-weight:600}
+  table.items .num{font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+  .mock-total{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:14px;padding:13px 14px;border-radius:12px;background:var(--brand-soft);
+    font-weight:800;
+  }
+  .mock-total span{font-size:13px;font-weight:600;color:var(--brand-dark)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;
+    background:#eef4f0;color:var(--brand-dark);
+  }
+  .chip.gold{background:#fbf1e1;color:#8a5a12}
+  .chip svg{width:14px;height:14px}
+
+  /* sections */
+  section{padding:44px 0}
+  .eyebrow{
+    display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;
+    color:var(--brand);background:var(--brand-soft);padding:6px 12px;border-radius:999px;margin-bottom:14px;
+  }
+  h2{margin:0 0 10px;font-size:clamp(23px,5.6vw,32px);line-height:1.35;font-weight:800;letter-spacing:-.2px}
+  .section-lead{margin:0 0 26px;color:var(--ink-soft);max-width:38em}
+
+  .features{display:grid;gap:14px}
+  .feature{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;display:flex;gap:14px;align-items:flex-start;
+  }
+  .feature .ico{
+    width:44px;height:44px;flex:0 0 auto;border-radius:12px;background:var(--brand-soft);
+    display:grid;place-items:center;
+  }
+  .feature .ico svg{width:23px;height:23px;stroke:var(--brand-dark)}
+  .feature h3{margin:2px 0 4px;font-size:17.5px;font-weight:800;line-height:1.4}
+  .feature p{margin:0;font-size:15px;color:var(--ink-soft)}
+
+  .band{
+    background:var(--brand);color:#fff;border-radius:22px;padding:30px 22px;text-align:center;
+  }
+  .band h2{color:#fff;margin-bottom:8px}
+  .band p{margin:0 auto 22px;max-width:32em;color:#d8e8e1;font-size:16px}
+  .band .cta{background:#fff;color:var(--brand-dark);box-shadow:none;margin:0 auto}
+  .band .cta:hover,.band .cta:focus-visible{background:#f0f5f2}
+
+  .quiet{font-size:14px;color:var(--ink-soft);margin:0}
+  footer{padding:26px 0 40px;border-top:1px solid var(--line);margin-top:36px}
+  .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:14px;color:var(--ink-soft)}
+  .foot a{text-decoration:none;font-weight:700;color:var(--brand)}
+
+  @media (min-width:860px){
+    body{font-size:18px}
+    .hero{padding:44px 0 20px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:44px}
+    .cta{width:auto}
+    .features{grid-template-columns:1fr 1fr;gap:16px}
+    section{padding:60px 0}
+    .band{padding:46px 40px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M16 46V26l16-10 16 10v20"/>
+          <path d="M26 46V34h12v12"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">سهم</span><br>
+        <span class="brand-sub">RSM ERP</span>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" style="padding-bottom:0">
+      <div class="hero-grid">
+        <div>
+          <h1>فاتورتك ومخزنك وحساباتك <span class="hl">في مكان واحد</span></h1>
+          <p class="lead">
+            سهم RSM ERP برنامج إدارة لمحلات التجزئة. تعمل الفاتورة، المخزون يتخصم لوحده،
+            آجل كل عميل يتسجل على حسابه، والتقارير ودفتر القيود تطلع من غير ورق ولا جمع بالآلة.
+          </p>
+          <a class="cta" href="https://m.me/OldNew.Stories">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4 3v-5.2A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/>
+            </svg>
+            ابعتلنا رسالة
+          </a>
+          <p class="under-cta">هنرد عليك على رسايل الصفحة نفسها.</p>
+        </div>
+
+        <div class="mock" aria-hidden="true">
+          <div class="mock-bar">
+            <span>فاتورة بيع</span>
+            <span class="dots"><i></i><i></i><i></i></span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-title">
+              <strong>فاتورة رقم 1042</strong>
+              <span>عميل: نقدي</span>
+            </div>
+            <table class="items">
+              <thead>
+                <tr><th>الصنف</th><th>الكمية</th><th>الإجمالي</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>صنف أ</td><td class="num">3</td><td class="num">180.00</td></tr>
+                <tr><td>صنف ب</td><td class="num">1</td><td class="num">95.00</td></tr>
+                <tr><td>صنف ج</td><td class="num">2</td><td class="num">74.00</td></tr>
+              </tbody>
+            </table>
+            <div class="mock-total">
+              <span>الإجمالي</span>
+              <span>349.00 ج.م</span>
+            </div>
+            <div class="chips">
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                المخزون اتخصم
+              </span>
+              <span class="chip gold">آجل: 150.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="eyebrow">اللي بيعمله</span>
+      <h2>أربع حاجات بتاخد وقتك كل يوم، بقت لوحدها</h2>
+      <p class="section-lead">من أول الفاتورة لحد تقرير آخر الشهر، كله متسجل في نفس المكان.</p>
+
+      <div class="features">
+        <div class="feature">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2h9l4 4v16H6z"/><path d="M9 9h7M9 13h7M9 17h4"/>
+            </svg>
+          </span>
+          <div>
+            <h3>فاتورة بيع وشراء</h3>
+            <p>تعمل فاتورة البيع والشراء من نفس الشاشة، وتطبعها أو تحفظها على طول.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>
+            </svg>
+          </span>
+          <div>
+            <h3>مخزون بيتخصم لوحده</h3>
+            <p>مع كل فاتورة الكمية بتنقص من المخزن، والموجود بيظهر في التقارير من غير جرد بالورقة.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7h13l4 4v6H3z"/><path d="M3 7v10"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>
+            </svg>
+          </span>
+          <div>
+            <h3>آجل كل عميل على حسابه</h3>
+            <p>مين عليه فلوس ومين سدد، بيتسجل أول بأول على حساب العميل، والتحصيل مبقى مش من دماغك.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M13 16V8M18 16v-6"/>
+            </svg>
+          </span>
+          <div>
+            <h3>تقارير ودفتر قيود</h3>
+            <p>كل حركة بتتسجل في دفتر القيود، والتقارير بتوريك المبيعات والمصروفات والموجود.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="band">
+        <h2>عايز تشوفه شغال على محلك؟</h2>
+        <p>ابعتلنا رسالة على الصفحة، وقول لنا نوع المحل، وهنرد عليك.</p>
+        <a class="cta" href="https://m.me/OldNew.Stories">ابعتلنا رسالة</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>سهم RSM ERP | برنامج إدارة محلات التجزئة.</span>
+    <a href="https://m.me/OldNew.Stories">رسايل الصفحة</a>
+  </div>
+</footer>
+
+</body>
+</html>
