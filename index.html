@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سهم RSM ERP | فواتير ومخزون وحسابات المحل في مكان واحد</title>
-<meta name="description" content="سهم RSM ERP برنامج إدارة لمحلات التجزئة: فاتورة بيع وشراء، مخزون بيتخصم لوحده، آجل كل عميل على حسابه، وتقارير ودفتر قيود.">
+<title>سهم RSM ERP | نظام فواتير ومخزون وحسابات المتجر في مكان واحد</title>
+<meta name="description" content="سهم RSM ERP برنامج إدارة لمحلات التجزئة: فواتير بيع وشراء، خصم تلقائي للمخزون، متابعة آجل كل عميل، وتقارير ودفتر قيود.">
 <meta property="og:title" content="سهم RSM ERP">
-<meta property="og:description" content="فواتير، مخزون، آجل العملاء، وتقارير ودفتر قيود — في برنامج واحد.">
+<meta property="og:description" content="فواتير، ومخزون، وآجل العملاء، وتقارير ودفتر قيود في برنامج واحد.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0d5c46">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d5c46'/%3E%3Cpath d='M18 44V26l14-8 14 8v18' stroke='%23fff' stroke-width='4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -53,6 +53,7 @@
   .hero-grid{display:grid;gap:30px}
   h1{
     margin:0 0 14px;
+    text-wrap:balance;
     font-size:clamp(30px,7.4vw,50px);
     line-height:1.28;
     letter-spacing:-.4px;
@@ -120,7 +121,7 @@
     display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;
     color:var(--brand);background:var(--brand-soft);padding:6px 12px;border-radius:999px;margin-bottom:14px;
   }
-  h2{margin:0 0 10px;font-size:clamp(23px,5.6vw,32px);line-height:1.35;font-weight:800;letter-spacing:-.2px}
+  h2{margin:0 0 10px;font-size:clamp(23px,5.6vw,32px);line-height:1.35;font-weight:800;letter-spacing:-.2px;text-wrap:balance}
   .section-lead{margin:0 0 26px;color:var(--ink-soft);max-width:38em}
 
   .features{display:grid;gap:14px}
@@ -220,18 +221,18 @@
     <section class="hero" style="padding-bottom:0">
       <div class="hero-grid">
         <div>
-          <h1>فاتورتك ومخزنك وحساباتك <span class="hl">في مكان واحد</span></h1>
+          <h1>فواتيرك ومخزونك وحساباتك <span class="hl">في مكان واحد</span></h1>
           <p class="lead">
-            سهم RSM ERP برنامج إدارة لمحلات التجزئة. تعمل الفاتورة، المخزون يتخصم لوحده،
-            آجل كل عميل يتسجل على حسابه، والتقارير ودفتر القيود تطلع من غير ورق ولا جمع بالآلة.
+            سهم RSM ERP برنامج إدارة لمحلات التجزئة. تُصدر الفاتورة، ويُخصم المخزون تلقائيًا،
+            ويُسجَّل آجل كل عميل على حسابه، وتظهر التقارير ودفتر القيود دون أوراق أو حسابات يدوية.
           </p>
           <a class="cta" href="https://m.me/OldNew.Stories">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4 3v-5.2A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/>
             </svg>
-            ابعتلنا رسالة
+            أرسل لنا رسالة
           </a>
-          <p class="under-cta">هنرد عليك على رسايل الصفحة نفسها.</p>
+          <p class="under-cta">سنرد عليك عبر رسائل الصفحة نفسها.</p>
         </div>
 
         <div class="mock" aria-hidden="true">
@@ -261,7 +262,7 @@
             <div class="chips">
               <span class="chip">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-                المخزون اتخصم
+                تم خصم المخزون
               </span>
               <span class="chip gold">آجل: 150.00</span>
             </div>
@@ -271,9 +272,9 @@
     </section>
 
     <section>
-      <span class="eyebrow">اللي بيعمله</span>
-      <h2>أربع حاجات بتاخد وقتك كل يوم، بقت لوحدها</h2>
-      <p class="section-lead">من أول الفاتورة لحد تقرير آخر الشهر، كله متسجل في نفس المكان.</p>
+      <span class="eyebrow">ما يقدمه البرنامج</span>
+      <h2>أربع مهام يومية أصبحت تُنجز تلقائيًا</h2>
+      <p class="section-lead">من إصدار الفاتورة إلى تقرير آخر الشهر، كل شيء مسجَّل في مكان واحد.</p>
 
       <div class="features">
         <div class="feature">
@@ -283,8 +284,8 @@
             </svg>
           </span>
           <div>
-            <h3>فاتورة بيع وشراء</h3>
-            <p>تعمل فاتورة البيع والشراء من نفس الشاشة، وتطبعها أو تحفظها على طول.</p>
+            <h3>فواتير البيع والشراء</h3>
+            <p>تُصدر فواتير البيع والشراء من الشاشة نفسها، وتطبعها أو تحفظها مباشرة.</p>
           </div>
         </div>
 
@@ -295,8 +296,8 @@
             </svg>
           </span>
           <div>
-            <h3>مخزون بيتخصم لوحده</h3>
-            <p>مع كل فاتورة الكمية بتنقص من المخزن، والموجود بيظهر في التقارير من غير جرد بالورقة.</p>
+            <h3>خصم المخزون تلقائيًا</h3>
+            <p>مع كل فاتورة تنقص الكمية من المخزون، ويظهر المتوفر في التقارير دون جرد ورقي.</p>
           </div>
         </div>
 
@@ -307,8 +308,8 @@
             </svg>
           </span>
           <div>
-            <h3>آجل كل عميل على حسابه</h3>
-            <p>مين عليه فلوس ومين سدد، بيتسجل أول بأول على حساب العميل، والتحصيل مبقى مش من دماغك.</p>
+            <h3>متابعة الآجل لكل عميل</h3>
+            <p>يُسجَّل من عليه مبلغ ومن سدَّد أولًا بأول على حساب العميل، فلا تحتاج إلى حفظه أو متابعته يدويًا.</p>
           </div>
         </div>
 
@@ -319,8 +320,8 @@
             </svg>
           </span>
           <div>
-            <h3>تقارير ودفتر قيود</h3>
-            <p>كل حركة بتتسجل في دفتر القيود، والتقارير بتوريك المبيعات والمصروفات والموجود.</p>
+            <h3>التقارير ودفتر القيود</h3>
+            <p>تُسجَّل كل حركة في دفتر القيود، وتُظهر التقارير المبيعات والمصروفات والمخزون.</p>
           </div>
         </div>
       </div>
@@ -329,9 +330,9 @@
 
 
     <section id="screens" style="display:none" aria-hidden="true">
-      <span class="eyebrow">شوف البرنامج</span>
-      <h2>شاشات سهم زي ما هي على الجهاز</h2>
-      <p class="section-lead">لقطات من البرنامج نفسه. دوس على أي صورة تفتح أكبر.</p>
+      <span class="eyebrow">من داخل البرنامج</span>
+      <h2>شاشات سهم كما تظهر على جهازك</h2>
+      <p class="section-lead">لقطات من البرنامج نفسه. اضغط على أي صورة لعرضها بحجم أكبر.</p>
 
       <div class="shots">
         <figure class="shot">
@@ -345,7 +346,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/>
                 </svg>
-                <span>الصورة هتتحط هنا</span>
+                <span>ستُضاف الصورة هنا</span>
               </div>
             </div>
           </div>
@@ -361,7 +362,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/>
                 </svg>
-                <span>الصورة هتتحط هنا</span>
+                <span>ستُضاف الصورة هنا</span>
               </div>
             </div>
           </div>
@@ -377,7 +378,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/>
                 </svg>
-                <span>الصورة هتتحط هنا</span>
+                <span>ستُضاف الصورة هنا</span>
               </div>
             </div>
           </div>
@@ -393,7 +394,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/>
                 </svg>
-                <span>الصورة هتتحط هنا</span>
+                <span>ستُضاف الصورة هنا</span>
               </div>
             </div>
           </div>
@@ -409,7 +410,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/>
                 </svg>
-                <span>الصورة هتتحط هنا</span>
+                <span>ستُضاف الصورة هنا</span>
               </div>
             </div>
           </div>
@@ -425,7 +426,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6"/>
                 </svg>
-                <span>الصورة هتتحط هنا</span>
+                <span>ستُضاف الصورة هنا</span>
               </div>
             </div>
           </div>
@@ -435,9 +436,9 @@
 
     <section style="padding-top:0">
       <div class="band">
-        <h2>عايز تشوفه شغال على محلك؟</h2>
-        <p>ابعتلنا رسالة على الصفحة، وقول لنا نوع المحل، وهنرد عليك.</p>
-        <a class="cta" href="https://m.me/OldNew.Stories">ابعتلنا رسالة</a>
+        <h2>هل ترغب في مشاهدته داخل متجرك؟</h2>
+        <p>أرسل لنا رسالة عبر الصفحة، وأخبرنا بنوع المتجر، وسنرد عليك.</p>
+        <a class="cta" href="https://m.me/OldNew.Stories">أرسل لنا رسالة</a>
       </div>
     </section>
   </div>
@@ -446,7 +447,7 @@
 <footer>
   <div class="wrap foot">
     <span>سهم RSM ERP | برنامج إدارة محلات التجزئة.</span>
-    <a href="https://m.me/OldNew.Stories">رسايل الصفحة</a>
+    <a href="https://m.me/OldNew.Stories">رسائل الصفحة</a>
   </div>
 </footer>
 
@@ -465,7 +466,7 @@
   open.className='lightbox-open';
   open.target='_blank';
   open.rel='noopener';
-  open.textContent='افتح الصورة بحجمها الكامل';
+  open.textContent='عرض الصورة بالحجم الكامل';
   box.appendChild(open);
   document.body.appendChild(box);
   open.addEventListener('click',function(e){e.stopPropagation();});
